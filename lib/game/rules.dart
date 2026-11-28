@@ -84,6 +84,19 @@ class BlockRules extends GameRules<BlockLevel> {
       final col = List.generate(level.size, (y) => level.cells[y * level.size + x]);
       if (col.every(Cell.filled)) return const Validation.fail('pre-filled full column');
     }
+    if (level.box > 0) {
+      // Blok Sudoku: başlangıçta dolu kutu ilk hamlede bedava temizlenirdi.
+      final b = level.box;
+      for (var by = 0; by + b <= level.size; by += b) {
+        for (var bx = 0; bx + b <= level.size; bx += b) {
+          final full = [
+            for (var dy = 0; dy < b; dy++)
+              for (var dx = 0; dx < b; dx++) level.cells[(by + dy) * level.size + bx + dx]
+          ].every(Cell.filled);
+          if (full) return const Validation.fail('pre-filled full box');
+        }
+      }
+    }
     for (final g in level.gems) {
       if (!Cell.filled(level.cells[g])) return const Validation.fail('gem on empty cell');
     }
