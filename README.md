@@ -13,7 +13,7 @@ Blokları yerleştir, satırları patlat!
 - **Güçlendiriciler:** ipucu (en iyi hamle), geri al, çekiç, parçaları yenile, parçayı döndür
 - **Modlar:** Macera (50.000+ bölüm), Klasik sonsuz, Zamana karşı (120 sn), Zen (oyun bitmez), Günün/Haftanın bölümü, 150 meydan okuma
 - Hamle önizlemesi, patlayacak satırların vurgusu, renk körü sembolleri, dokun-yerleştir alternatifi
-- Her bölüm, aynı parça akışıyla yapay zekâ tarafından çözülerek doğrulanır
+- Her bölüm, aynı parça akışıyla bilgisayar tarafından çözülerek doğrulanır
 
 ## Bütün oyunlarda ortak sistemler
 
@@ -63,4 +63,4 @@ Uzun testler: `flutter test --dart-define=LONG=true test/long_run_test.dart test
 
 ## Blok Macerası (oyun-blok-macerasi)
 
-Aynı motorla çalışan macera kipi (`lib/game/adventure_config.dart`, kimlik `oyun-blok-macerasi`): her bölümde tahtanın altına prosedürel bir resim (lale, kilim, yıldız, balık, ev, ağaç, hilal, güneş, çiçek, kalp) gizlenir; temizlenen satır ve sütunlar altındaki resim karelerini açar, bütün resim açılınca bölüm biter. 100.000 bölüm; her biri yapay zekâ ile doğrulanır. Ayrı depo açılmadı (EK_PLAN_4: "mevcut game-001 için meta kip").
+Aynı motorla çalışan macera kipi (`lib/game/adventure_config.dart`, kimlik `oyun-blok-macerasi`): her bölümde tahtanın altına prosedürel bir resim (lale, kilim, yıldız, balık, ev, ağaç, hilal, güneş, çiçek, kalp) gizlenir; temizlenen satır ve sütunlar altındaki resim karelerini açar, bütün resim açılınca bölüm biter. 100.000 bölüm; her biri bilgisayarla oynanarak doğrulanır. Ayrı depo açılmadı (EK_PLAN_4: "mevcut game-001 için meta kip").
