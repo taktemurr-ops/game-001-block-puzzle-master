@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:studio_core/core/strings.dart';
 import 'package:studio_core/app/game_api.dart';
+import 'package:studio_core/app/game_skin.dart';
 import 'package:studio_core/app/services/audio.dart';
 import 'package:studio_core/core/game_rules.dart';
 import 'package:studio_core/app/studio_ui.dart';
@@ -46,7 +47,37 @@ class BoardSkin {
   final bool wood;
   const BoardSkin({required this.frame, required this.rim, required this.empty, required this.emptyRim, required this.boxTint, required this.wood});
 
-  factory BoardSkin.of(Color seed, {required bool boxed}) {
+  /// Merkez teması ve turnuva kozmetikleri (yalnız görünüm): gece tahtası
+  /// merkezin çuha tonuna, kenar çizgisi merkezin vurgu rengine yaklaşır;
+  /// ahşap tahtanın kenarı merkezin çerçeve rengini alır. "Altın masa"
+  /// kozmetiğinde çerçeve altındır. Tanımlı değilse oyunun kendi renkleri.
+  factory BoardSkin.of(Color seed, {required bool boxed}) => BoardSkin._own(seed, boxed: boxed).skinned(GameSkin.current);
+
+  BoardSkin skinned(GameSkin? s) {
+    if (s == null) return this;
+    if (wood) {
+      final f = s.goldTable ? Color.lerp(frame, s.frame.first, 0.6)! : frame;
+      return BoardSkin(
+        frame: f,
+        rim: s.goldTable ? s.frame.last : Color.lerp(rim, s.frame.last, 0.5)!,
+        empty: s.goldTable ? Color.lerp(f, Colors.black, 0.12)! : empty,
+        emptyRim: s.goldTable ? Color.lerp(f, Colors.black, 0.28)! : emptyRim,
+        boxTint: boxTint,
+        wood: true,
+      );
+    }
+    final hub = s.felt.length >= 3 ? s.felt.last : s.felt.first;
+    return BoardSkin(
+      frame: Color.lerp(frame, hub, 0.55)!,
+      rim: (s.goldTable ? s.frame.first : Color.lerp(rim.withValues(alpha: 1), s.trim, 0.6)!).withValues(alpha: 0.55),
+      empty: empty,
+      emptyRim: emptyRim,
+      boxTint: boxTint,
+      wood: false,
+    );
+  }
+
+  factory BoardSkin._own(Color seed, {required bool boxed}) {
     final hsl = HSLColor.fromColor(seed);
     if (boxed) {
       final wood = HSLColor.fromAHSL(1, (28 + (hsl.hue - 28) * 0.15) % 360, 0.42, 0.66).toColor();
